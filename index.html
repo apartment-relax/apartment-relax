@@ -172,15 +172,32 @@ const texts = {
  }
 };
 
-function setLang(lang, button) {
- document.documentElement.lang = lang;
- for (const id in texts[lang]) {
-   document.getElementById(id).textContent = texts[lang][id];
- }
- document.querySelectorAll(".languages button")
-   .forEach(b => b.classList.remove("active"));
- button.classList.add("active");
+const whatsappMessages = {
+  de: "Guten Tag, ich bin bei Apartment Relax angekommen und möchte meine Identität per Video bestätigen. Bitte kontaktieren Sie mich.",
+  it: "Buongiorno, sono arrivato ad Apartment Relax e desidero verificare la mia identità tramite video. Per favore, mi contatti.",
+  en: "Hello, I have arrived at Apartment Relax and would like to verify my identity by video. Please contact me."
+};
+
+function updateWhatsAppLinks(lang) {
+  const url = "https://wa.me/393464977450?text=" +
+    encodeURIComponent(whatsappMessages[lang]);
+
+  document.getElementById("contact").href = url;
+  document.getElementById("call").href = url;
 }
-</script>
-</body>
-</html>
+
+function setLang(lang, button) {
+  document.documentElement.lang = lang;
+
+  for (const id in texts[lang]) {
+    document.getElementById(id).textContent = texts[lang][id];
+  }
+
+  document.querySelectorAll(".languages button")
+    .forEach(b => b.classList.remove("active"));
+
+  button.classList.add("active");
+  updateWhatsAppLinks(lang);
+}
+
+updateWhatsAppLinks("de");
