@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -6,6 +7,7 @@
 <title>Apartment Relax – Digital Reception</title>
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: #f4efe6;
@@ -13,37 +15,52 @@ body {
   font-family: Arial, sans-serif;
   text-align: center;
 }
+
 main {
   max-width: 440px;
   margin: 30px auto;
   padding: 28px 22px;
 }
+
 .brand {
   color: #a88656;
   font-family: Georgia, serif;
   font-size: 27px;
   letter-spacing: 2px;
 }
+
 .sub {
   color: #8c806f;
   font-size: 11px;
   letter-spacing: 3px;
   margin-top: 8px;
 }
+
 hr {
   width: 65%;
   border: 0;
   border-top: 1px solid #d8c6a7;
   margin: 25px auto;
 }
-h1 { font-family: Georgia, serif; font-size: 27px; }
-p { line-height: 1.6; color: #786d60; }
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+}
+
+p {
+  line-height: 1.6;
+  color: #786d60;
+}
+
 .languages {
   display: flex;
   gap: 9px;
   margin: 25px 0;
 }
+
 button, a { cursor: pointer; }
+
 .languages button {
   flex: 1;
   border: 0;
@@ -52,34 +69,44 @@ button, a { cursor: pointer; }
   background: #e7ddcd;
   color: #51483d;
 }
-.languages button.active { background: #d3bea0; }
+
+.languages button.active {
+  background: #d3bea0;
+}
+
 .panel {
   background: #e9e0d3;
   border-radius: 18px;
   padding: 25px 18px;
   margin-top: 20px;
 }
+
 .video { font-size: 38px; }
-.contact {
+
+.primary, .contact, .call {
   display: block;
-  background: #a88656;
+  width: 100%;
+  border: 0;
   color: white;
   text-decoration: none;
   padding: 16px;
   border-radius: 10px;
   margin-top: 18px;
   font-weight: bold;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
 }
+
+.primary, .contact {
+  background: #a88656;
+}
+
 .call {
-  display: block;
   background: #786c5d;
-  color: white;
-  text-decoration: none;
-  padding: 16px;
-  border-radius: 10px;
-  margin-top: 12px;
-  font-weight: bold;
 }
+
+.hidden { display: none; }
+
 footer {
   margin-top: 35px;
   color: #a88656;
@@ -88,116 +115,190 @@ footer {
 }
 </style>
 </head>
+
 <body>
 <main>
-  <div class="brand">APARTMENT RELAX</div>
-  <div class="sub">DIGITAL RECEPTION</div>
-  <hr>
 
-  <h1 id="welcome">Willkommen!</h1>
-  <p id="intro">Wir freuen uns, dich begrüßen zu dürfen.</p>
-  <p id="choose">Bitte wähle deine Sprache.</p>
+<div class="brand">APARTMENT RELAX</div>
+<div class="sub">DIGITAL RECEPTION</div>
+<hr>
 
-  <div class="languages">
-    <button class="active" onclick="setLang('de',this)">🇩🇪 DE</button>
-    <button onclick="setLang('it',this)">🇮🇹 IT</button>
-    <button onclick="setLang('en',this)">🇬🇧 EN</button>
-  </div>
+<h1 id="welcome">Willkommen!</h1>
+<p id="intro">
+Wir freuen uns, dich begrüßen zu dürfen.
+</p>
+<p id="choose">Bitte wähle deine Sprache.</p>
 
-  <section class="panel">
-    <div class="video">▣</div>
-    <h2 id="title">Digitale Gästidentifizierung</h2>
-    <p id="description">
-      Bitte kontaktiere deinen Gastgeber für die persönliche Identitätskontrolle.
-    </p>
+<div class="languages">
+<button class="active" onclick="setLang('de',this)">🇩🇪 DE</button>
+<button onclick="setLang('it',this)">🇮🇹 IT</button>
+<button onclick="setLang('en',this)">🇬🇧 EN</button>
+</div>
 
-    <a class="contact"
-       href="https://wa.me/393464977450"
-       id="contact">
-       1. Gastgeber kontaktieren
-    </a>
+<section class="panel">
 
-    <p id="callDescription">
-      Sobald dein Gastgeber den Chat geöffnet hat, kannst du einen Videoanruf starten.
-    </p>
+<div class="video">▣</div>
 
-    <a class="call"
-       href="https://wa.me/393464977450"
-       id="call">
-       2. Videoidentifizierung anfordern
-    </a>
+<h2 id="title">Digitale Identitätsprüfung</h2>
 
-    <p id="instruction">
-      Tippe im WhatsApp-Chat oben rechts auf das Videosymbol, um deinen Gastgeber anzurufen. Halte bitte deinen Ausweis bereit.
-    </p>
-  </section>
+<p id="description">
+Bitte identifiziere dich persönlich per Videoanruf mit deinem Gastgeber.
+</p>
 
-  <footer>WE ARE HAPPY TO WELCOME YOU</footer>
+<button class="primary" id="start" onclick="startIdentification()">
+Identifizierung starten
+</button>
+
+<div id="nextSteps" class="hidden">
+
+<p id="callDescription">
+Bitte sende zuerst die WhatsApp-Nachricht an deinen Gastgeber.
+</p>
+
+<a class="contact" id="contact"
+target="_blank" rel="noopener">
+1. Gastgeber über WhatsApp benachrichtigen
+</a>
+
+<a class="call" id="call"
+target="_blank" rel="noopener">
+2. Persönlichen Video-Raum öffnen
+</a>
+
+<p id="instruction">
+Bitte halte deinen Ausweis bereit und warte im Video-Raum auf deinen Gastgeber.
+</p>
+
+</div>
+
+</section>
+
+<footer>WE ARE HAPPY TO WELCOME YOU</footer>
+
 </main>
 
 <script>
+
+const phone = "393464977450";
+
 const texts = {
- de: {
-  welcome:"Willkommen!",
-  intro:"Wir freuen uns, dich begrüßen zu dürfen.",
-  choose:"Bitte wähle deine Sprache.",
-  title:"Digitale Gästidentifizierung",
-  description:"Bitte kontaktiere deinen Gastgeber für die persönliche Identitätskontrolle.",
-  contact:"1. Gastgeber kontaktieren",
-  callDescription:"Sobald dein Gastgeber den Chat geöffnet hat, kannst du einen Videoanruf starten.",
-  call:"Videoidentifizierung anfordern",
-  instruction:"Tippe im WhatsApp-Chat oben rechts auf das Videosymbol, um deinen Gastgeber anzurufen. Halte bitte deinen Ausweis bereit."
- },
- it: {
-  welcome:"Benvenuto!",
-  intro:"Siamo felici di accoglierti.",
-  choose:"Seleziona la tua lingua.",
-  title:"Verifica dell'identità dell'ospite",
-  description:"Contatta il tuo host per la verifica personale della tua identità.",
-  contact:"1. Contatta il proprietario",
-  callDescription:"Dopo aver aperto la chat, puoi avviare una videochiamata.",
-  call:"Richiedi verifica dell'identità tramite video",
-  instruction:"Nella chat WhatsApp, tocca l'icona della videocamera in alto a destra per chiamare il tuo host. Tieni pronto il documento d'identità."
- },
- en: {
-  welcome:"Welcome!",
-  intro:"We are happy to welcome you.",
-  choose:"Please select your language.",
-  title:"Guest Identity Verification",
-  description:"Please contact your host for personal identity verification.",
-  contact:"1. Contact your host",
-  callDescription:"Once the chat is open, you can start a video call.",
-  call:"Request video identity verification",
-  instruction:"In the WhatsApp chat, tap the video camera icon in the top right to call your host. Please have your ID ready."
- }
-};
 
-const whatsappMessages = {
-  de: "Guten Tag, ich bin bei Apartment Relax angekommen und möchte meine Identität per Video bestätigen. Bitte kontaktieren Sie mich.",
-  it: "Buongiorno, sono arrivato ad Apartment Relax e desidero verificare la mia identità tramite video. Per favore, mi contatti.",
-  en: "Hello, I have arrived at Apartment Relax and would like to verify my identity by video. Please contact me."
-};
+de: {
+welcome: "Willkommen!",
+intro: "Wir freuen uns, dich begrüßen zu dürfen.",
+choose: "Bitte wähle deine Sprache.",
+title: "Digitale Identitätsprüfung",
+description: "Bitte identifiziere dich persönlich per Videoanruf mit deinem Gastgeber.",
+start: "Identifizierung starten",
+callDescription: "Bitte sende zuerst die WhatsApp-Nachricht an deinen Gastgeber.",
+contact: "1. Gastgeber über WhatsApp benachrichtigen",
+call: "2. Persönlichen Video-Raum öffnen",
+instruction: "Bitte halte deinen Ausweis bereit und warte im Video-Raum auf deinen Gastgeber.",
+message: "Guten Tag, ich möchte meine Identität bei Apartment Relax per Video bestätigen. Hier ist mein persönlicher Video-Link: "
+},
 
-function updateWhatsAppLinks(lang) {
-  const url = "https://wa.me/393464977450?text=" +
-    encodeURIComponent(whatsappMessages[lang]);
+it: {
+welcome: "Benvenuto!",
+intro: "Siamo felici di accoglierti.",
+choose: "Seleziona la tua lingua.",
+title: "Verifica dell'identità",
+description: "Ti preghiamo di verificare personalmente la tua identità tramite videochiamata con il proprietario.",
+start: "Avvia identificazione",
+callDescription: "Invia prima il messaggio WhatsApp al proprietario.",
+contact: "1. Avvisa il proprietario su WhatsApp",
+call: "2. Apri la tua videochiamata personale",
+instruction: "Tieni pronto il documento d'identità e attendi il proprietario nella sala video.",
+message: "Buongiorno, desidero verificare la mia identità presso Apartment Relax tramite video. Ecco il mio link personale: "
+},
 
-  document.getElementById("contact").href = url;
-  document.getElementById("call").href = url;
+en: {
+welcome: "Welcome!",
+intro: "We are happy to welcome you.",
+choose: "Please select your language.",
+title: "Digital Identity Verification",
+description: "Please verify your identity personally with your host via video call.",
+start: "Start identification",
+callDescription: "Please send the WhatsApp message to your host first.",
+contact: "1. Notify your host via WhatsApp",
+call: "2. Open your personal video room",
+instruction: "Please have your ID ready and wait for your host in the video room.",
+message: "Hello, I would like to verify my identity at Apartment Relax by video. Here is my personal video link: "
 }
 
+};
+
+let currentLang = "de";
+let meetingUrl = "";
+
 function setLang(lang, button) {
+
+  currentLang = lang;
   document.documentElement.lang = lang;
 
-  for (const id in texts[lang]) {
-    document.getElementById(id).textContent = texts[lang][id];
-  }
+  const t = texts[lang];
+
+  document.getElementById("welcome").textContent = t.welcome;
+  document.getElementById("intro").textContent = t.intro;
+  document.getElementById("choose").textContent = t.choose;
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("description").textContent = t.description;
+  document.getElementById("start").textContent = t.start;
+  document.getElementById("callDescription").textContent = t.callDescription;
+  document.getElementById("contact").textContent = t.contact;
+  document.getElementById("call").textContent = t.call;
+  document.getElementById("instruction").textContent = t.instruction;
 
   document.querySelectorAll(".languages button")
     .forEach(b => b.classList.remove("active"));
 
   button.classList.add("active");
-  updateWhatsAppLinks(lang);
+
+  updateLinks();
 }
 
-updateWhatsAppLinks("de");
+function createMeeting() {
+
+  let id;
+
+  if (window.crypto && crypto.randomUUID) {
+    id = crypto.randomUUID().replace(/-/g, "");
+  } else {
+    id = Date.now().toString(36) +
+      Math.random().toString(36).substring(2, 14);
+  }
+
+  return "https://meet.jit.si/ApartmentRelax-" + id;
+}
+
+function updateLinks() {
+
+  if (!meetingUrl) return;
+
+  const message =
+    texts[currentLang].message + meetingUrl;
+
+  const whatsappUrl =
+    "https://wa.me/" + phone +
+    "?text=" + encodeURIComponent(message);
+
+  document.getElementById("contact").href = whatsappUrl;
+  document.getElementById("call").href = meetingUrl;
+}
+
+function startIdentification() {
+
+  meetingUrl = createMeeting();
+
+  updateLinks();
+
+  document.getElementById("nextSteps")
+    .classList.remove("hidden");
+
+  document.getElementById("start")
+    .classList.add("hidden");
+}
+
+</script>
+
+</body>
+</html>
