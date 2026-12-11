@@ -15,13 +15,13 @@ body {
 }
 main {
   max-width: 440px;
-  margin: 35px auto;
+  margin: 30px auto;
   padding: 28px 22px;
 }
 .brand {
   color: #a88656;
   font-family: Georgia, serif;
-  font-size: 29px;
+  font-size: 27px;
   letter-spacing: 2px;
 }
 .sub {
@@ -43,10 +43,7 @@ p { line-height: 1.6; color: #786d60; }
   gap: 9px;
   margin: 25px 0;
 }
-button {
-  cursor: pointer;
-  font-size: 15px;
-}
+button, a { cursor: pointer; }
 .languages button {
   flex: 1;
   border: 0;
@@ -59,24 +56,34 @@ button {
 .panel {
   background: #e9e0d3;
   border-radius: 18px;
-  padding: 27px 18px;
-  margin-top: 25px;
+  padding: 25px 18px;
+  margin-top: 20px;
 }
-.video { font-size: 40px; }
+.video { font-size: 38px; }
 .contact {
   display: block;
   background: #a88656;
   color: white;
   text-decoration: none;
-  padding: 17px;
+  padding: 16px;
   border-radius: 10px;
-  margin-top: 22px;
+  margin-top: 18px;
+  font-weight: bold;
+}
+.call {
+  display: block;
+  background: #786c5d;
+  color: white;
+  text-decoration: none;
+  padding: 16px;
+  border-radius: 10px;
+  margin-top: 12px;
   font-weight: bold;
 }
 footer {
   margin-top: 35px;
   color: #a88656;
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 2px;
 }
 </style>
@@ -101,17 +108,27 @@ footer {
     <div class="video">▣</div>
     <h2 id="title">Digitaler Check-in</h2>
     <p id="description">
-      Bitte kontaktiere deinen Gastgeber für die
-      persönliche Identitätskontrolle.
+      Bitte kontaktiere deinen Gastgeber für die persönliche Identitätskontrolle.
     </p>
+
     <a class="contact"
        href="https://wa.me/393464977450"
        id="contact">
-       Gastgeber kontaktieren
+       1. Gastgeber kontaktieren
     </a>
+
+    <p id="callDescription">
+      Sobald dein Gastgeber den Chat geöffnet hat, kannst du einen Videoanruf starten.
+    </p>
+
+    <a class="call"
+       href="https://wa.me/393464977450"
+       id="call">
+       2. Video-Check-in vorbereiten
+    </a>
+
     <p id="instruction">
-      Nach deiner Nachricht kannst du mit deinem
-      Gastgeber einen Videoanruf starten.
+      Tippe im WhatsApp-Chat oben rechts auf das Videosymbol, um deinen Gastgeber anzurufen. Halte bitte deinen Ausweis bereit.
     </p>
   </section>
 
@@ -126,17 +143,21 @@ const texts = {
   choose:"Bitte wähle deine Sprache.",
   title:"Digitaler Check-in",
   description:"Bitte kontaktiere deinen Gastgeber für die persönliche Identitätskontrolle.",
-  contact:"Gastgeber kontaktieren",
-  instruction:"Nach deiner Nachricht kannst du mit deinem Gastgeber einen Videoanruf starten."
+  contact:"1. Gastgeber kontaktieren",
+  callDescription:"Sobald dein Gastgeber den Chat geöffnet hat, kannst du einen Videoanruf starten.",
+  call:"2. Video-Check-in vorbereiten",
+  instruction:"Tippe im WhatsApp-Chat oben rechts auf das Videosymbol, um deinen Gastgeber anzurufen. Halte bitte deinen Ausweis bereit."
  },
  it: {
   welcome:"Benvenuto!",
   intro:"Siamo felici di accoglierti.",
   choose:"Seleziona la tua lingua.",
   title:"Check-in digitale",
-  description:"Contatta il tuo host per la verifica della tua identità.",
-  contact:"Contatta il proprietario",
-  instruction:"Dopo aver inviato il messaggio, potrai avviare una videochiamata con il tuo host."
+  description:"Contatta il tuo host per la verifica personale della tua identità.",
+  contact:"1. Contatta il proprietario",
+  callDescription:"Dopo aver aperto la chat, puoi avviare una videochiamata.",
+  call:"2. Prepara la videochiamata",
+  instruction:"Nella chat WhatsApp, tocca l'icona della videocamera in alto a destra per chiamare il tuo host. Tieni pronto il documento d'identità."
  },
  en: {
   welcome:"Welcome!",
@@ -144,8 +165,10 @@ const texts = {
   choose:"Please select your language.",
   title:"Digital Check-in",
   description:"Please contact your host for personal identity verification.",
-  contact:"Contact your host",
-  instruction:"After sending your message, you can start a video call with your host."
+  contact:"1. Contact your host",
+  callDescription:"Once the chat is open, you can start a video call.",
+  call:"2. Prepare video check-in",
+  instruction:"In the WhatsApp chat, tap the video camera icon in the top right to call your host. Please have your ID ready."
  }
 };
 
