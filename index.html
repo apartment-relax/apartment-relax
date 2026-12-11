@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apartment Relax – Digital Reception</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f4efe6;
+  color: #51483d;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+main {
+  max-width: 440px;
+  margin: 35px auto;
+  padding: 28px 22px;
+}
+.brand {
+  color: #a88656;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  letter-spacing: 2px;
+}
+.sub {
+  color: #8c806f;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+hr {
+  width: 65%;
+  border: 0;
+  border-top: 1px solid #d8c6a7;
+  margin: 25px auto;
+}
+h1 { font-family: Georgia, serif; font-size: 27px; }
+p { line-height: 1.6; color: #786d60; }
+.languages {
+  display: flex;
+  gap: 9px;
+  margin: 25px 0;
+}
+button {
+  cursor: pointer;
+  font-size: 15px;
+}
+.languages button {
+  flex: 1;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 5px;
+  background: #e7ddcd;
+  color: #51483d;
+}
+.languages button.active { background: #d3bea0; }
+.panel {
+  background: #e9e0d3;
+  border-radius: 18px;
+  padding: 27px 18px;
+  margin-top: 25px;
+}
+.video { font-size: 40px; }
+.contact {
+  display: block;
+  background: #a88656;
+  color: white;
+  text-decoration: none;
+  padding: 17px;
+  border-radius: 10px;
+  margin-top: 22px;
+  font-weight: bold;
+}
+footer {
+  margin-top: 35px;
+  color: #a88656;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">APARTMENT RELAX</div>
+  <div class="sub">DIGITAL RECEPTION</div>
+  <hr>
+
+  <h1 id="welcome">Willkommen!</h1>
+  <p id="intro">Wir freuen uns, dich begrüßen zu dürfen.</p>
+  <p id="choose">Bitte wähle deine Sprache.</p>
+
+  <div class="languages">
+    <button class="active" onclick="setLang('de',this)">🇩🇪 DE</button>
+    <button onclick="setLang('it',this)">🇮🇹 IT</button>
+    <button onclick="setLang('en',this)">🇬🇧 EN</button>
+  </div>
+
+  <section class="panel">
+    <div class="video">▣</div>
+    <h2 id="title">Digitaler Check-in</h2>
+    <p id="description">
+      Bitte kontaktiere deinen Gastgeber für die
+      persönliche Identitätskontrolle.
+    </p>
+    <a class="contact"
+       href="https://wa.me/393464977450"
+       id="contact">
+       Gastgeber kontaktieren
+    </a>
+    <p id="instruction">
+      Nach deiner Nachricht kannst du mit deinem
+      Gastgeber einen Videoanruf starten.
+    </p>
+  </section>
+
+  <footer>WE ARE HAPPY TO WELCOME YOU</footer>
+</main>
+
+<script>
+const texts = {
+ de: {
+  welcome:"Willkommen!",
+  intro:"Wir freuen uns, dich begrüßen zu dürfen.",
+  choose:"Bitte wähle deine Sprache.",
+  title:"Digitaler Check-in",
+  description:"Bitte kontaktiere deinen Gastgeber für die persönliche Identitätskontrolle.",
+  contact:"Gastgeber kontaktieren",
+  instruction:"Nach deiner Nachricht kannst du mit deinem Gastgeber einen Videoanruf starten."
+ },
+ it: {
+  welcome:"Benvenuto!",
+  intro:"Siamo felici di accoglierti.",
+  choose:"Seleziona la tua lingua.",
+  title:"Check-in digitale",
+  description:"Contatta il tuo host per la verifica della tua identità.",
+  contact:"Contatta il proprietario",
+  instruction:"Dopo aver inviato il messaggio, potrai avviare una videochiamata con il tuo host."
+ },
+ en: {
+  welcome:"Welcome!",
+  intro:"We are happy to welcome you.",
+  choose:"Please select your language.",
+  title:"Digital Check-in",
+  description:"Please contact your host for personal identity verification.",
+  contact:"Contact your host",
+  instruction:"After sending your message, you can start a video call with your host."
+ }
+};
+
+function setLang(lang, button) {
+ document.documentElement.lang = lang;
+ for (const id in texts[lang]) {
+   document.getElementById(id).textContent = texts[lang][id];
+ }
+ document.querySelectorAll(".languages button")
+   .forEach(b => b.classList.remove("active"));
+ button.classList.add("active");
+}
+</script>
+</body>
+</html>
